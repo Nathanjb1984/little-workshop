@@ -1,0 +1,96 @@
+.control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(71, 85, 105, 1);
+  background-color: rgba(15, 23, 42, 0.85);
+  color: rgb(226, 232, 240);
+  padding: 0.4rem 0.8rem;
+  min-height: 3rem;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 120ms ease;
+}
+
+.control-btn:hover {
+  background-color: rgba(51, 65, 85, 0.9);
+  border-color: rgba(147, 51, 234, 0.8);
+}
+
+.control-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.control-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.maze-cell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  width: 2.9rem;
+  height: 2.9rem;
+  font-size: 1.15rem;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+@media (min-width: 640px) {
+  .maze-cell {
+    width: 3.1rem;
+    height: 3.1rem;
+  }
+}
+
+.maze-cell::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 0.65rem;
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.maze-cell--wall {
+  background: linear-gradient(145deg, #0f172a 0%, #020617 100%);
+  border-color: rgba(15, 23, 42, 0.95);
+  box-shadow: inset 0 0 12px rgba(2, 6, 23, 0.85);
+}
+
+.maze-cell--wall::after {
+  background: radial-gradient(circle at 30% 30%, rgba(148, 163, 184, 0.08), transparent 60%);
+}
+
+.maze-cell--path {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.35));
+  border-color: rgba(148, 163, 184, 0.35);
+  box-shadow: inset 0 0 8px rgba(15, 23, 42, 0.3);
+}
+
+.maze-cell--path::after {
+  background: linear-gradient(120deg, rgba(56, 189, 248, 0.12), transparent 55%);
+}
+
+.maze-cell--heart::after {
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  opacity: 0.6;
+}
+
+.maze-cell--exit::after {
+  border: 1px dashed rgba(74, 222, 128, 0.6);
+  opacity: 0.55;
+}
+
+.maze-cell--lucy {
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.55), inset 0 0 10px rgba(245, 158, 11, 0.25);
+  transform: translateY(-1px);
+}
+
+.maze-cell--monster {
+  box-shadow: 0 0 20px rgba(129, 140, 248, 0.35), inset 0 0 8px rgba(99, 102, 241, 0.25);
+}
